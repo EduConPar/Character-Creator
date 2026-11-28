@@ -365,9 +365,9 @@ public final class SlotManager {
       }
 
       CharacterSlot slot = slots.slot(index);
-      // El hueco que ya estás jugando y al que solo le falta la clase: es el caso del jugador de
-      // siempre, al que no se le toca nada. Cualquier otro hueco ocupado no se puede reutilizar.
-      boolean choosingForCurrent = slots.active == index && slot.sealed && !slot.hasClass();
+      // Un hueco con personaje al que solo le falta la clase (el jugador de siempre): se le pone la
+      // clase sin tocar nada de lo que lleva. Cualquier otro hueco ocupado no se puede reutilizar.
+      boolean choosingForCurrent = slot.sealed && !slot.hasClass();
       if (slot.sealed && !choosingForCurrent) {
          tell(player, Component.translatable("personajes.err.taken", index + 1).withStyle(ChatFormatting.RED));
          return false;
@@ -375,6 +375,12 @@ public final class SlotManager {
 
       if (!WarModBridge.classIds().contains(classId)) {
          tell(player, Component.translatable("personajes.err.no_class", classId).withStyle(ChatFormatting.RED));
+         return false;
+      }
+
+      // Desde la pantalla de selección no hay ningún hueco activo (active = -1): antes de ponerle la
+      // clase hay que meterse en ese personaje, o se le pondría al cuerpo vacío del espectador.
+      if (choosingForCurrent && slots.active != index && !enter(player, index, false)) {
          return false;
       }
 
