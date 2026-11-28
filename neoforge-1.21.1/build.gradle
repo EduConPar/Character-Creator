@@ -1,0 +1,87 @@
+plugins {
+	id 'net.neoforged.moddev' version "${moddev_version}"
+}
+
+def warmodJar = "warmod-${warmod_version}.jar"
+def curiosJar = 'curios-neoforge-9.5.1+1.21.1.jar'
+def cosmeticJar = 'cosmeticarmorreworkedforked-neoforge-1.21.1-0.0.4.jar'
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+neoForge {
+	version = project.neoforge_version
+
+	runs {
+		server {
+			server()
+			gameDirectory = file('run-server')
+			// Deja en .mixin.out/ las clases transformadas: así se comprueba que los mixins entran
+			// de verdad, y no solo que no dan error.
+			systemProperty 'mixin.debug.export', 'true'
+		}
+
+		client {
+			client()
+			gameDirectory = file('run-client')
+		}
+	}
+
+	mods {
+		personajes {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+dependencies {
+	// warMod: las clases y los árboles de habilidades siguen siendo suyos. Este mod solo le pide, por
+	// su API pública (com.warmod.api.CharacterApi), que guarde y restaure lo de cada personaje.
+	// Dependencia obligatoria en tiempo de ejecución, así que basta con compileOnly.
+	compileOnly files("libs/${warmodJar}")
+
+	// Curios y Cosmetic Armor: opcionales, comprobados con ModList. Sus inventarios son de cada
+	// personaje y no de la cuenta, así que hay que guardarlos y devolverlos al cambiar de uno a otro.
+	// Aislados en compat/CuriosBridge y compat/CosmeticBridge, que solo se tocan si están puestos.
+	compileOnly files("libs/${curiosJar}", "libs/${cosmeticJar}")
+
+	// Los tests solo tocan NBT, pero eso ya es código de Minecraft: se les pasa el mismo classpath
+	// con el que compila el mod. No arrancan el juego, así que siguen tardando segundos.
+	testImplementation files(provider { sourceSets.main.compileClasspath.files })
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+	useJUnitPlatform()
+}
+
+processResources {
+	inputs.property "version", project.version
+
+	filesMatching("META-INF/neoforge.mods.toml") {
+		expand "version": project.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.named('compileJava') {
+	doFirst {
+		if (!file("libs/${warmodJar}").exists()) {
+			throw new GradleException("Falta libs/${warmodJar}. Ver libs/README.md")
+		}
+	}
+}

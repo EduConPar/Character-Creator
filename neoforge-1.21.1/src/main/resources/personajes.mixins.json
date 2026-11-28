@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.personajes.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "personajes.refmap.json",
+  "mixins": [
+    "ContainerClickMixin"
+  ],
+  "client": [
+    "GuiHeartsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
