@@ -27,3 +27,11 @@ __pycache__/
 
 # Configuración local del IDE
 .eclipse/
+
+# Publicación en Modrinth (solo en local)
+MODRINTH.md
+PUBLICAR.md
+gallery/
+modrinth/
+/icon.png
+/*/icon.png
