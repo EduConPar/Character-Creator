@@ -42,13 +42,19 @@ public class Personajes {
       Path path = FMLPaths.CONFIGDIR.get().resolve("personajes.json");
       config = PersonajesConfig.load(path);
 
-      modBus.addListener(RegisterPayloadHandlersEvent.class, event ->
+      modBus.addListener(RegisterPayloadHandlersEvent.class, event -> {
          event.registrar("1").playToClient(
             HardcorePayload.TYPE,
             HardcorePayload.CODEC,
             (payload, context) -> context.enqueueWork(() -> com.personajes.client.LastLifeState.set(payload.lastLife()))
-         )
-      );
+         );
+         // Opcional: un cliente con una versión anterior del mod entra igual y se queda con el cofre.
+         event.registrar("1").optional().playToClient(
+            com.personajes.net.SlotsPayload.TYPE,
+            com.personajes.net.SlotsPayload.CODEC,
+            (payload, context) -> context.enqueueWork(() -> com.personajes.client.SelectionScreen.open(payload))
+         );
+      });
 
       IEventBus gameBus = NeoForge.EVENT_BUS;
 

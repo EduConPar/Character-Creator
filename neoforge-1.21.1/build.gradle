@@ -28,6 +28,8 @@ neoForge {
 		client {
 			client()
 			gameDirectory = file('run-client')
+			// Para probar: entra como Capi y va derecho al servidor de run-server.
+			programArguments.addAll '--username', 'Capi', '--quickPlayMultiplayer', 'localhost'
 		}
 	}
 

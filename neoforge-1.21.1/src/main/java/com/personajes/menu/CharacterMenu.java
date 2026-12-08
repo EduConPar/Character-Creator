@@ -68,8 +68,14 @@ public class CharacterMenu extends ChestMenu {
          (id, inv, who) -> new CharacterMenu(id, inv, container, (ServerPlayer)who, classFor),
          Component.translatable("personajes.menu.title")
       ));
-      // Para la pantalla de selección de FancyMenu, si la hay.
-      com.personajes.slot.SlotPreviews.send(player);
+      if (classFor < 0 && nativeScreen(player)) {
+         // La pantalla que pinta el mod, si el cliente la tiene: no necesita FancyMenu ni ningún diseño.
+         com.personajes.slot.SlotPreviews.sendNative(player, player.containerMenu.containerId);
+      } else {
+         // Para la pantalla de selección de FancyMenu, si la hay.
+         com.personajes.slot.SlotPreviews.send(player);
+      }
+
       // Después de abrir, no en el constructor: el aviso tiene que llegar detrás del cofre o lo tapa.
       if (classFor >= 0) {
          WarModBridge.openClassScreen(player);
@@ -82,7 +88,19 @@ public class CharacterMenu extends ChestMenu {
     * warMod la lee por reflexión; no hace falta que esté instalado.
     */
    public String fancyMenuKey() {
+      // Con la pantalla propia delante no se pide la de FancyMenu: llegaría después y la taparía.
+      if (this.page == Page.SLOTS && nativeScreen(this.player)) {
+         return "personajes_nativo:slots";
+      }
+
       return "personajes:" + this.page.name().toLowerCase(java.util.Locale.ROOT);
+   }
+
+   /** ¿Pinta este cliente la pantalla de selección por su cuenta? Lo dice que traiga su canal. */
+   public static boolean nativeScreen(ServerPlayer player) {
+      return com.personajes.Personajes.config().nativeSelectionScreen
+         && net.neoforged.neoforge.network.registration.NetworkRegistry.hasChannel(
+            player.connection, com.personajes.net.SlotsPayload.TYPE.id());
    }
 
    /** El hueco para el que se está eligiendo clase, o -1 si la pantalla no está en esa página. */

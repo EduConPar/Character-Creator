@@ -95,6 +95,22 @@ que al jugador no le parpadea la ventana al pasar de una a otra.
   otro personaje.
 - **Confirmar el borrado**, en dos pasos y diciendo lo que se pierde.
 
+### La pantalla propia
+
+Quien lleve el mod en el cliente no ve el cofre de los huecos sino una pantalla pintada por el mod
+(`client/SelectionScreen`): el tablón de madera con cuatro huecos por página —bloqueado, por crear o
+el busto del personaje con lo que llevaba puesto, su clase y su nivel— y las flechas para pasar de
+página. Es la que antes se montaba con FancyMenu, sin FancyMenu ni ningún diseño que repartir.
+
+Va encima del mismo cofre, que sigue abierto en el servidor, y sus botones mandan `/personaje usar N`
+y `/personaje nuevo N`: lo que decide se sigue comprobando allí. Al crear se pasa a la pantalla de
+clase de warMod, como siempre. Borrar no está en esta pantalla: se hace con
+`/personaje borrar N confirmar`.
+
+Se apaga con `"nativeSelectionScreen": false` en `config/personajes.json`; entonces vuelve el cofre
+(o la pantalla de FancyMenu que warMod tenga puesta para `personajes:slots`). Un cliente con una
+versión anterior del mod, que no la trae, se queda igualmente con el cofre.
+
 Quien cierre la pantalla con Escape mientras elige la recupera al segundo: si no, se quedaría de
 espectador sin forma evidente de volver.
 

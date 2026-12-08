@@ -80,5 +80,10 @@
   "personajes.menu.delete.lore2": "§7Esto no se puede deshacer.",
   "personajes.menu.delete.click": "§eClic para confirmar",
   "personajes.menu.delete.cancel": "§c✖ No, déjalo",
-  "personajes.menu.delete.cancel.lore": "§7Volver a tus personajes."
+  "personajes.menu.delete.cancel.lore": "§7Volver a tus personajes.",
+  "personajes.screen.title": "----- PERSONAJES -----",
+  "personajes.screen.level": "Nivel %s",
+  "personajes.screen.locked": "§cHueco bloqueado\n§8§m                                  \n§fCompra un §ehueco de personaje\n§fpara desbloquearlo y crear\n§fotro personaje aquí.",
+  "personajes.screen.new": "§aNuevo personaje\n§8§m                                  \n§fCrea un personaje en este\n§fhueco y elige su clase y su\n§fequipo inicial.\n\n§7Tus otros personajes siguen\n§7guardados en sus huecos.",
+  "personajes.screen.last_life": "§c⚠ Le queda una vida\n§7Gana un punto de habilidad para recuperarla."
 }

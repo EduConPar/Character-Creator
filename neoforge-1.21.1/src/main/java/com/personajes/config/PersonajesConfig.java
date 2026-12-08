@@ -21,6 +21,11 @@ public final class PersonajesConfig {
    public boolean dropOnFinalDeath = true;
    /** Horas de juego (no de reloj) que un personaje recién creado no puede herir ni ser herido por jugadores. */
    public double newCharacterProtectionHours = 24.0;
+   /**
+    * La pantalla de selección que pinta el mod, para los clientes que la traen. En false se les deja el
+    * cofre (o la pantalla de FancyMenu que warMod tenga puesta para {@code personajes:slots}).
+    */
+   public boolean nativeSelectionScreen = true;
 
    public static PersonajesConfig load(Path path) {
       if (Files.exists(path)) {

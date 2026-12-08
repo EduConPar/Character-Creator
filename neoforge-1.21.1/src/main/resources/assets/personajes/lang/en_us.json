@@ -80,5 +80,10 @@
   "personajes.menu.delete.lore2": "§7This can't be undone.",
   "personajes.menu.delete.click": "§eClick to confirm",
   "personajes.menu.delete.cancel": "§c✖ No, keep it",
-  "personajes.menu.delete.cancel.lore": "§7Back to your characters."
+  "personajes.menu.delete.cancel.lore": "§7Back to your characters.",
+  "personajes.screen.title": "----- CHARACTERS -----",
+  "personajes.screen.level": "Level %s",
+  "personajes.screen.locked": "§cLocked slot\n§8§m                                  \n§fBuy a §echaracter slot\n§fto unlock it and create\n§fanother character here.",
+  "personajes.screen.new": "§aNew character\n§8§m                                  \n§fCreate a character in this\n§fslot and choose its class and\n§fits starting gear.\n\n§7Your other characters stay\n§7saved in their slots.",
+  "personajes.screen.last_life": "§c⚠ One life left\n§7Earn a skill point to get it back."
 }
